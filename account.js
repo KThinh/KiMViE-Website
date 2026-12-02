@@ -134,6 +134,7 @@ async function loadReviews(){
     '<div class="review-row"><div style="display:flex;justify-content:space-between"><b>' + esc(r.product_name) + '</b><span style="color:var(--gold)">' + '★'.repeat(r.rating) + '☆'.repeat(5-r.rating) + '</span></div>' +
     (r.comment ? '<p style="margin-top:6px;color:var(--muted)">' + esc(r.comment) + '</p>' : '') +
     (r.images.length ? '<div class="rv-imgs">' + r.images.map(im => '<img src="' + im + '">').join('') + '</div>' : '') +
+    (r.seller_reply ? '<div class="rv-reply"><div class="rv-reply-head"><b>Phản hồi từ gian hàng</b></div><p>' + esc(r.seller_reply) + '</p></div>' : '') +
     '<a href="product.html?id=' + r.product_id + '" style="font-size:12px;color:var(--gold-soft)">Xem sản phẩm →</a></div>'
   ).join('') : '<p style="color:var(--muted)">Bạn chưa đánh giá sản phẩm nào.</p>';
 }

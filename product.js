@@ -212,6 +212,7 @@ async function renderReviews(){
       const row = '<div class="review-row"><div class="stars">' + starsHTML(r.rating) + '</div><b>' + esc(r.buyer_name) + '</b> <span style="color:var(--muted-2);font-size:12px">' + new Date(r.created_at).toLocaleDateString('vi-VN') + '</span>' +
         (r.comment ? '<p style="margin-top:6px;color:var(--muted)">' + esc(r.comment) + '</p>' : '') +
         (r.images.length ? '<div class="rv-imgs">' + r.images.map(im => '<img src="' + im + '" data-gallery-i="' + (imgCursor++) + '">').join('') + '</div>' : '') +
+        sellerReplyHTML(r) +
         '</div>';
       return row;
     }).join('') + '</div>';
@@ -222,6 +223,14 @@ async function renderReviews(){
     document.getElementById('pdGalleryMain').scrollIntoView({behavior: 'smooth', block: 'center'});
   }));
   wireReviewForm();
+}
+
+// the shop's reply, shown indented under the customer's review
+function sellerReplyHTML(r){
+  if(!r.seller_reply) return '';
+  return '<div class="rv-reply"><div class="rv-reply-head"><b>Phản hồi từ ' + esc(r.shop_name || 'người bán') + '</b>' +
+    (r.seller_reply_at ? ' <span>' + new Date(r.seller_reply_at).toLocaleDateString('vi-VN') + '</span>' : '') +
+    '</div><p>' + esc(r.seller_reply) + '</p></div>';
 }
 
 function reviewFormHTML(mine){

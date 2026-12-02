@@ -166,6 +166,12 @@
 .review-row .stars{color:var(--gold);font-size:13px}
 .review-row .rv-imgs{display:flex;gap:8px;margin-top:8px}
 .review-row .rv-imgs img{width:56px;height:56px;object-fit:cover;border-radius:6px}
+/* shop's automatic reply under a review */
+.rv-reply{margin:10px 0 2px 18px;padding:10px 14px;border-left:2px solid var(--gold);background:rgba(217,148,63,.07);border-radius:0 6px 6px 0}
+.rv-reply-head{font-size:12px;margin-bottom:4px}
+.rv-reply-head b{color:var(--gold-soft)}
+.rv-reply-head span{color:var(--muted-2);font-size:11.5px;margin-left:6px}
+.rv-reply p{font-size:13px;color:var(--muted);line-height:1.6;margin:0}
 .star-input{display:flex;gap:4px;font-size:26px;cursor:pointer;color:var(--line)}
 .star-input span.on{color:var(--gold)}
 .rating-summary{display:flex;align-items:center;gap:20px;margin-bottom:20px}

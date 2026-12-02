@@ -683,6 +683,9 @@ function starsHTML(rating, opts){
   }
   return out + '</span>';
 }
+function rvEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
 function fmtReviewDate(iso){
   try{ return new Date(iso.replace(' ', 'T')).toLocaleDateString('vi-VN'); }catch(e){ return iso; }
 }
@@ -707,7 +710,8 @@ function renderReviews(productId, data){
     ? data.items.map(r =>
         '<div class="rv-item">' +
           '<div class="rv-item-head">' + starsHTML(r.rating) + ' <b>' + r.buyer_name + '</b> <span class="rv-date">' + fmtReviewDate(r.created_at) + '</span></div>' +
-          (r.comment ? '<p class="rv-comment">' + r.comment + '</p>' : '') +
+          (r.comment ? '<p class="rv-comment">' + rvEsc(r.comment) + '</p>' : '') +
+          (r.seller_reply ? '<div class="rv-reply"><div class="rv-reply-head"><b>Phản hồi từ ' + rvEsc(r.shop_name || 'người bán') + '</b> <span>' + fmtReviewDate(r.seller_reply_at || r.created_at) + '</span></div><p>' + rvEsc(r.seller_reply) + '</p></div>' : '') +
         '</div>').join('')
     : '<p class="rv-empty">Chưa có bình luận nào cho sản phẩm này.</p>';
 
